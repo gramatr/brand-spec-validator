@@ -13,13 +13,13 @@ const FrontmatterFieldSchema = z
     enum: z.array(z.union([z.string(), z.number(), z.boolean()])).optional(),
     const: z.union([z.string(), z.number(), z.boolean()]).optional(),
     format: z.string().optional(),
-    items: z.record(z.unknown()).optional(),
+    items: z.record(z.string(), z.unknown()).optional(),
     notes: z.string().optional(),
-    properties: z.record(z.unknown()).optional(),
+    properties: z.record(z.string(), z.unknown()).optional(),
     required_when: z.string().optional(),
 })
     .passthrough();
-const FrontmatterMapSchema = z.record(FrontmatterFieldSchema);
+const FrontmatterMapSchema = z.record(z.string(), FrontmatterFieldSchema);
 const FileEntrySchema = z
     .object({
     path: z.string().optional(),
@@ -59,7 +59,7 @@ const ValidationRuleSchema = z
     severity: z.enum(['error', 'warn', 'info']).optional(),
 })
     .passthrough();
-const CommonFieldsSchema = z.record(FrontmatterFieldSchema).optional();
+const CommonFieldsSchema = z.record(z.string(), FrontmatterFieldSchema).optional();
 export const BrandSpecSchema = z
     .object({
     schema_version: z.number(),
@@ -77,12 +77,12 @@ export const BrandSpecSchema = z
         })
             .passthrough()
             .optional(),
-        file_naming: z.record(z.unknown()).optional(),
-        reserved_prefixes: z.record(z.unknown()).optional(),
+        file_naming: z.record(z.string(), z.unknown()).optional(),
+        reserved_prefixes: z.record(z.string(), z.unknown()).optional(),
     })
         .passthrough()
         .optional(),
-    layers: z.record(LayerSchema),
+    layers: z.record(z.string(), LayerSchema),
     validation: z.array(ValidationRuleSchema),
 })
     .passthrough();
