@@ -392,30 +392,10 @@ async function runCrossLayerRules(
     'design-tokens-required',
     collector,
   );
-  await ruleLayerFolderIndex(
-    brandPath,
-    'identity',
-    'identity-folder-index',
-    collector,
-  );
-  await ruleLayerFolderIndex(
-    brandPath,
-    'vocabulary',
-    'vocabulary-folder-index',
-    collector,
-  );
-  await ruleLayerFolderIndex(
-    brandPath,
-    'agent-context',
-    'agent-context-folder-index',
-    collector,
-  );
-  await ruleLayerFolderIndex(
-    brandPath,
-    'design-tokens',
-    'design-tokens-folder-index',
-    collector,
-  );
+  await ruleLayerFolderIndex(brandPath, 'identity', 'identity-folder-index', collector);
+  await ruleLayerFolderIndex(brandPath, 'vocabulary', 'vocabulary-folder-index', collector);
+  await ruleLayerFolderIndex(brandPath, 'agent-context', 'agent-context-folder-index', collector);
+  await ruleLayerFolderIndex(brandPath, 'design-tokens', 'design-tokens-folder-index', collector);
   await ruleAgentContextPriorityLayers(brandPath, spec, collector);
   await rulePromptValidatedExamples(brandPath, collector);
   await ruleUiTokensLayerOrder(brandPath, collector);
