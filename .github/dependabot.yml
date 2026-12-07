@@ -1,8 +1,5 @@
 version: 2
 
-# `gramatr-github-packages` registry auth: requires a Dependabot secret named
-# GH_PACKAGES_READ_TOKEN (a PAT with `read:packages` scope against the `gramatr` org),
-# added via this repo's (or the org's) Settings -> Secrets and variables -> Dependabot.
 # No private registry: this package has no @gramatr/* dependency.
 updates:
   - package-ecosystem: npm
