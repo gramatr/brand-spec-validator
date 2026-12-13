@@ -16,6 +16,12 @@ updates:
         update-types: ["version-update:semver-major"]
       - dependency-name: "@types/node"
         update-types: ["version-update:semver-major"]
+      # typescript-eslint 8.x declares `typescript >=4.8.4 <6.1.0`, so a newer
+      # TypeScript fails `npm ci` with ERESOLVE. Remove this entry once a
+      # typescript-eslint release accepts TypeScript 7 in its peer range
+      # (typescript-eslint/typescript-eslint#10940).
+      - dependency-name: "typescript"
+        versions: [">=6.1.0"]
     commit-message:
       prefix: "chore(deps)"
 
